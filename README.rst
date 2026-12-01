@@ -246,15 +246,15 @@ This plugin tries to avoid triggering the timeout when a debugger is
 detected. This is mostly a convenience so you do not need to remember
 to disable the timeout when interactively debugging.
 
-The way this plugin detects whether or not a debugging session is
-active is by checking if a trace function is set and if one is, it
-check to see if the module it belongs to is present in a set of known
-debugging frameworks modules OR if pytest itself drops you into a pdb
-session using ``--pdb`` or similar.
+The plugin checks whether pytest has entered ``pdb`` or the active
+trace function belongs to a known debugger. On Python 3.12 and later,
+it also checks for a debugger registered with ``sys.monitoring``.
 
-This functionality can be disabled with the ``--disable-debugger-detection`` flag
-or the corresponding ``timeout_disable_debugger_detection`` ini setting / environment
-variable.
+To let configured timeouts interrupt a debugging session, pass
+``--timeout-disable-debugger-detection`` to pytest or set
+``timeout_disable_debugger_detection = true`` in ``pytest.ini``.
+For a single test, use the marker keyword, for example
+``@pytest.mark.timeout(60, disable_debugger_detection=True)``.
 
 
 Extending pytest-timeout with plugins
